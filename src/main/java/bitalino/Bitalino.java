@@ -156,7 +156,8 @@ public class Bitalino {
         }
         catch (Exception e)
         {
-            close();
+            closeQuietly();
+            throw new BITalinoException(BITalinoErrorTypes.BT_DEVICE_NOT_CONNECTED, e);
         }
 
         try
@@ -179,14 +180,15 @@ public class Bitalino {
                     variableToSend = 0x0;
                     break;
                 default:
-                    close();
+                    throw new BITalinoException(BITalinoErrorTypes.SAMPLING_RATE_NOT_DEFINED);
             }
             variableToSend = (variableToSend<<6)|0x03;
             Write(variableToSend);
         }
-        catch (Exception e)
+        catch (BITalinoException e)
         {
-            throw new BITalinoException(BITalinoErrorTypes.SAMPLING_RATE_NOT_DEFINED);
+            closeQuietly();
+            throw e;
         }
     }
 
