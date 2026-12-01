@@ -1,0 +1,5 @@
+{"type":"START_SESSION","patientId":"TEST_VALID","sessionId":"4fae219b-3e7c-4f2b-b0db-f5d1b30b497e","startedAt":"2026-11-28T12:41:36.732904500Z"}
+{"type":"PATIENT_REPORT","patientId":"TEST_VALID","sessionId":"4fae219b-3e7c-4f2b-b0db-f5d1b30b497e","symptoms":"Test muscle weakness","submittedAt":"2026-11-28T12:41:36.740905600Z"}
+{"type":"MEASUREMENT","patientId":"TEST_VALID","sessionId":"4fae219b-3e7c-4f2b-b0db-f5d1b30b497e","signalType":"ECG","channel":"A2","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-11-28T12:41:36.741906500Z","simulated":true,"droppedFrames":0,"samples":[512,514,511]}
+{"type":"MEASUREMENT","patientId":"TEST_VALID","sessionId":"4fae219b-3e7c-4f2b-b0db-f5d1b30b497e","signalType":"EMG","channel":"A1","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-11-28T12:41:36.744903800Z","simulated":true,"samples":[512,514,511]}
+{"type":"END_SESSION","patientId":"TEST_VALID","sessionId":"4fae219b-3e7c-4f2b-b0db-f5d1b30b497e","endedAt":"2026-11-28T12:41:36.745906400Z"}

@@ -1,0 +1,5 @@
+{"type":"START_SESSION","patientId":"P013","sessionId":"79f6bbd5-c599-4151-80e1-e0c258cc3385","startedAt":"2026-11-28T12:50:44.165445700Z"}
+{"type":"PATIENT_REPORT","patientId":"P013","sessionId":"79f6bbd5-c599-4151-80e1-e0c258cc3385","symptoms":"Muscle cramps and fatigue","submittedAt":"2026-11-28T12:50:44.171444Z"}
+{"type":"MEASUREMENT","patientId":"P013","sessionId":"79f6bbd5-c599-4151-80e1-e0c258cc3385","signalType":"ECG","channel":"A2","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-11-28T12:50:44.172443Z","simulated":true,"samples":[512,514,511]}
+{"type":"MEASUREMENT","patientId":"P013","sessionId":"79f6bbd5-c599-4151-80e1-e0c258cc3385","signalType":"EMG","channel":"A1","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-11-28T12:50:44.172443Z","simulated":true,"samples":[500,530,502]}
+{"type":"END_SESSION","patientId":"P013","sessionId":"79f6bbd5-c599-4151-80e1-e0c258cc3385","endedAt":"2026-11-28T12:50:44.177447600Z"}

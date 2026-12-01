@@ -1,0 +1,5 @@
+{"type":"START_SESSION","patientId":"P011","sessionId":"0409bc3e-749d-48ec-8c7c-8560be696dcf","startedAt":"2026-11-28T09:23:20.002246200Z"}
+{"type":"PATIENT_REPORT","patientId":"P011","sessionId":"0409bc3e-749d-48ec-8c7c-8560be696dcf","symptoms":"Progressive muscle weakness and fatigue.","submittedAt":"2026-11-28T09:23:20.046775200Z"}
+{"type":"MEASUREMENT","patientId":"P011","sessionId":"0409bc3e-749d-48ec-8c7c-8560be696dcf","signalType":"ECG","channel":"A2","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-11-28T09:23:20.048767Z","simulated":true,"samples":[512,514,511]}
+{"type":"MEASUREMENT","patientId":"P011","sessionId":"0409bc3e-749d-48ec-8c7c-8560be696dcf","signalType":"EMG","channel":"A1","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-11-28T09:23:20.048767Z","simulated":true,"samples":[500,530,502]}
+{"type":"END_SESSION","patientId":"P011","sessionId":"0409bc3e-749d-48ec-8c7c-8560be696dcf","endedAt":"2026-11-28T09:23:20.064770300Z"}
