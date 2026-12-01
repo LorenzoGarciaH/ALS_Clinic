@@ -21,7 +21,8 @@ public class DoctorApp {
         Scanner scanner = new Scanner(System.in);
         String serverHost=System.getProperty("als.server.host","localhost");
         int serverPort=Integer.getInteger("als.server.port",9000);
-        try(DoctorClient client=new DoctorClient(serverHost,serverPort)){
+        try(DoctorClient client=new DoctorClient(serverHost,serverPort);
+            SessionWaveforms waveforms = new SessionWaveforms()){
             System.out.println("Connected to hospital server.");
             boolean running= true;
             while(running){
@@ -53,6 +54,7 @@ public class DoctorApp {
                             String sessionId = scanner.nextLine();
                             response=client.getHistory(patientIdForHistory,sessionId);
                             System.out.println(response);
+                            waveforms.show(response, sessionId);
                             break;
                         case "4":
                             System.out.print("Enter patient ID: ");

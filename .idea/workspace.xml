@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c1fe050d-c8ca-43da-af48-79aeb9caa17d" name="Changes" comment="Bitalino address">
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/alsclinic/patient/PatientClinic.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alsclinic/patient/PatientClinic.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/PatientClinic.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/PatientClinic.class" afterDir="false" />
+    <list default="true" id="1c73b3e7-ab27-4234-a56e-6739ef7cf2b1" name="Changes" comment="Bitalino address">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/alsclinic/doctor/DoctorApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alsclinic/doctor/DoctorApp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/doctor/DoctorApp.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/doctor/DoctorApp.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -66,6 +66,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.DoctorApp.executor": "Run",
     "Application.HospitalServer.executor": "Run",
     "Application.PatientApp.executor": "Run",
     "Maven.ALS_Clinic [compile].executor": "Run",
@@ -82,14 +83,24 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "MavenSettings",
+    "settings.editor.selected.configurable": "ml.llm.AcpAgentsConfigurable",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Application.DoctorApp">
+    <configuration name="DoctorApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="alsclinic.doctor.DoctorApp" />
+      <module name="ALS_Clinic" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="alsclinic.doctor.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="HospitalServer" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="alsclinic.server.HospitalServer" />
       <module name="ALS_Clinic" />
@@ -119,11 +130,13 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="Application.DoctorApp" />
       <item itemvalue="Application.HospitalServer" />
       <item itemvalue="Application.PatientApp" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.DoctorApp" />
         <item itemvalue="Application.HospitalServer" />
         <item itemvalue="Application.PatientApp" />
       </list>
@@ -238,15 +251,7 @@
       <option name="project" value="LOCAL" />
       <updated>1796146707146</updated>
     </task>
-    <task id="LOCAL-00012" summary="Bitalino address">
-      <option name="closed" value="true" />
-      <created>1796151337861</created>
-      <option name="number" value="00012" />
-      <option name="presentableId" value="LOCAL-00012" />
-      <option name="project" value="LOCAL" />
-      <updated>1796151337861</updated>
-    </task>
-    <option name="localTasksCounter" value="13" />
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -287,17 +292,6 @@
     <MESSAGE value="Javadocs revisados" />
     <MESSAGE value="Bitalino address" />
     <option name="LAST_COMMIT_MESSAGE" value="Bitalino address" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/alsclinic/server/ClientHandler.java</url>
-          <line>254</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
