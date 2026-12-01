@@ -4,8 +4,41 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1c73b3e7-ab27-4234-a56e-6739ef7cf2b1" name="Changes" comment="Javadocs revisados">
-      <change beforePath="$PROJECT_DIR$/src/main/java/alsclinic/testing/ServerTestClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alsclinic/testing/ServerTestClient.java" afterDir="false" />
+    <list default="true" id="1c73b3e7-ab27-4234-a56e-6739ef7cf2b1" name="Changes" comment="Javadocs del proyecto">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/bitalino/BitalinoManager.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/common/Measurement.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/common/Message.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/common/Message.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/common/MonitoringSession.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/common/Patient.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/doctor/DoctorApp.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/doctor/DoctorApp.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/doctor/DoctorClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/doctor/DoctorClient.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/AcquisitionChannel.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/AcquisitionChannel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/AcquisitionRecorder$BlockListener.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/AcquisitionRecorder$BlockListener.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/AcquisitionRecorder$EndReason.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/AcquisitionRecorder$EndReason.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/AcquisitionRecorder$Result.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/AcquisitionRecorder$Result.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/AcquisitionRecorder.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/AcquisitionRecorder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/BitalinoManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/BitalinoManager.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/PatientApp.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/PatientApp.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/PatientClinic.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/PatientClinic.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/SensorType.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/SensorType.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/SignalBlock.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/SignalBlock.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/SignalSource.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/SignalSource.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/SymptomReport.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/SymptomReport.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/server/AdminConsole.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/server/AdminConsole.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/server/AdminPassword.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/server/AdminPassword.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/server/ClientHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/server/ClientHandler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/server/DataStorage.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/server/DataStorage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/server/HospitalServer.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/server/HospitalServer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/testing/ServerTestClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/testing/ServerTestClient.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/bitalino/BITalinoErrorTypes.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/bitalino/BITalinoErrorTypes.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/bitalino/BITalinoException.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/bitalino/BITalinoException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/bitalino/BITalinoInteface.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/bitalino/BITalinoInteface.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/bitalino/Bitalino.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/bitalino/Bitalino.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/bitalino/BitalinoManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/bitalino/BitalinoManager.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/bitalino/DeviceDiscoverer.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/bitalino/DeviceDiscoverer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/bitalino/Frame.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/bitalino/Frame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/site/apidocs/~$index.html" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,7 +117,7 @@
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
-  <component name="RunManager" selected="Application.PatientApp">
+  <component name="RunManager" selected="Application.HospitalServer">
     <configuration name="HospitalServer" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="alsclinic.server.HospitalServer" />
       <module name="ALS_Clinic" />
@@ -119,8 +152,8 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.PatientApp" />
         <item itemvalue="Application.HospitalServer" />
+        <item itemvalue="Application.PatientApp" />
       </list>
     </recent_temporary>
   </component>
@@ -143,7 +176,7 @@
       <workItem from="1795254035467" duration="14811000" />
       <workItem from="1795801393984" duration="3140000" />
       <workItem from="1796049671114" duration="2176000" />
-      <workItem from="1796140071033" duration="2646000" />
+      <workItem from="1796140071033" duration="5720000" />
     </task>
     <task id="LOCAL-00001" summary="PatientApp Simulated conexion test">
       <option name="closed" value="true" />
@@ -225,7 +258,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796142616020</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Javadocs del proyecto">
+      <option name="closed" value="true" />
+      <created>1796143070311</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1796143070311</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -264,7 +305,8 @@
     <MESSAGE value="Comit adminpassword prueba" />
     <MESSAGE value="Lista Final Completada" />
     <MESSAGE value="Javadocs revisados" />
-    <option name="LAST_COMMIT_MESSAGE" value="Javadocs revisados" />
+    <MESSAGE value="Javadocs del proyecto" />
+    <option name="LAST_COMMIT_MESSAGE" value="Javadocs del proyecto" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
