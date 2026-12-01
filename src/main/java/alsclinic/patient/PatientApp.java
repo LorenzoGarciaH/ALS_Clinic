@@ -18,11 +18,14 @@ public class PatientApp {
     public static void main(String[] args) {
         Scanner console = new Scanner(System.in);
 
-        System.out.print("Patient ID: ");
-        String patientId = console.nextLine().trim();
+        PatientClinic clinic = new PatientClinic();
 
-        if (!patientId.matches("[A-Za-z0-9_-]{1,64}")) {
-            System.out.println("Use 1–64 letters, digits, underscores, or hyphens.");
+        String patientId;
+
+        try {
+            patientId = requestPatientId(console, clinic);
+        } catch (IOException e) {
+            System.err.println("Could not check patient ID: " + e.getMessage());
             return;
         }
 
@@ -37,8 +40,6 @@ public class PatientApp {
         String sessionId = UUID.randomUUID().toString();
         System.out.println("Session ID: " + sessionId);
 
-        PatientClinic clinic = new PatientClinic();
-
         try {
             clinic.submitSession(patientId, sessionId, symptoms);
             System.out.println("Session submitted successfully.");
@@ -46,5 +47,45 @@ public class PatientApp {
             System.err.println("Could not submit session: " + e.getMessage());
         }
     }
+    private static String requestPatientId(
+            Scanner scanner, PatientClinic clinic) throws IOException {
 
+        while (true) {
+
+            System.out.print("Patient ID: ");
+            String patientId = scanner.nextLine().trim();
+
+            if (!patientId.matches("[A-Za-z0-9_-]{1,64}")) {
+                System.out.println("Invalid patient ID.");
+                continue;
+            }
+
+            if (!clinic.checkPatientId(patientId)) {
+                return patientId;
+            }
+
+            System.out.println("This patient ID already exists.");
+
+            while (true) {
+
+                System.out.print(
+                        "Have you had a previous session? (yes/no): ");
+
+                String answer = scanner.nextLine().trim();
+
+                if (answer.equalsIgnoreCase("yes")) {
+                    System.out.println("Welcome back.");
+                    return patientId;
+                }
+
+                if (answer.equalsIgnoreCase("no")) {
+                    System.out.println("This patient ID is already in use.");
+                    System.out.println("Please enter a different patient ID.");
+                    break;
+                }
+
+                System.out.println("Please answer yes or no.");
+            }
+        }
+    }
 }

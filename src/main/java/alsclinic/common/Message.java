@@ -22,10 +22,11 @@ public class Message {
      * Message type for sending a measurement.
      */
     public static final String MEASUREMENT="MEASUREMENT";
-
+    public static final String CHECK_PATIENT_ID = "CHECK_PATIENT_ID";
     /**
      * Request type for listing patients.
      */
+
     public static final String GET_PATIENTS="GET_PATIENTS";
     /**
      * Request type for listing a patient's sessions.

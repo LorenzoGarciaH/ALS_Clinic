@@ -1,13 +1,12 @@
 package alsclinic.patient;
 
+import alsclinic.common.Message;
 import bitalino.BITalinoException;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
+import java.io.*;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
@@ -173,5 +172,58 @@ public class PatientClinic {
         message.addProperty("patientId", patientId);
         message.addProperty("sessionId", sessionId);
         return message;
+    }
+    public boolean checkPatientId(String patientId) throws IOException {
+
+        String host = System.getProperty("als.server.host", "localhost");
+        int port = Integer.getInteger("als.server.port", 9000);
+
+        try (Socket socket = new Socket(host, port);
+             BufferedReader input = new BufferedReader(
+                     new InputStreamReader(socket.getInputStream(),
+                             StandardCharsets.UTF_8));
+             PrintWriter output = new PrintWriter(
+                     new OutputStreamWriter(socket.getOutputStream(),
+                             StandardCharsets.UTF_8), true)) {
+
+            socket.setSoTimeout(5000);
+
+            JsonObject request = new JsonObject();
+            request.addProperty("type",  Message.CHECK_PATIENT_ID);
+            request.addProperty("patientId", patientId);
+
+            output.println(request.toString());
+
+            if (output.checkError()) {
+                throw new IOException("Could not send patient ID");
+            }
+
+            String reply = input.readLine();
+
+            if (reply == null) {
+                throw new IOException("Server did not respond");
+            }
+
+            try {
+                JsonObject response = JsonParser.parseString(reply)
+                        .getAsJsonObject();
+
+                if (!"OK".equals(response.get("status").getAsString())) {
+                    throw new IOException("Could not check patient ID");
+                }
+
+                if (!response.has("exists")
+                        || !response.get("exists").isJsonPrimitive()
+                        || !response.get("exists")
+                        .getAsJsonPrimitive().isBoolean()) {
+                    throw new IOException("Invalid server response");
+                }
+
+                return response.get("exists").getAsBoolean();
+
+            } catch (RuntimeException e) {
+                throw new IOException("Invalid server response", e);
+            }
+        }
     }
 }

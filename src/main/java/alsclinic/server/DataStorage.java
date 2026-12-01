@@ -174,4 +174,13 @@ public class DataStorage {
             throw new IllegalArgumentException("Invalid ID: " + id);
         }
     }
+    public synchronized boolean patientExists(String patientId) throws IOException {
+        validateId(patientId);
+        for (var patient : getPatients()) {
+            if (patientId.equals(patient.getAsString())) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

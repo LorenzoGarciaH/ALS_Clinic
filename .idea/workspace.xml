@@ -4,7 +4,21 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c1fe050d-c8ca-43da-af48-79aeb9caa17d" name="Changes" comment="Bitalino address" />
+    <list default="true" id="c1fe050d-c8ca-43da-af48-79aeb9caa17d" name="Changes" comment="Javadocs revisados">
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM__Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/alsclinic/common/Message.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alsclinic/common/Message.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/alsclinic/patient/PatientApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alsclinic/patient/PatientApp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/alsclinic/patient/PatientClinic.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alsclinic/patient/PatientClinic.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/alsclinic/server/ClientHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alsclinic/server/ClientHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/alsclinic/server/DataStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alsclinic/server/DataStorage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/common/Message.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/common/Message.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/PatientApp.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/PatientApp.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/PatientClinic.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/PatientClinic.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/patient/SimulatedSignalSource.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/patient/SimulatedSignalSource.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/server/ClientHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/server/ClientHandler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/alsclinic/server/DataStorage.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/alsclinic/server/DataStorage.class" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -82,7 +96,7 @@
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
-  <component name="RunManager" selected="Application.HospitalServer">
+  <component name="RunManager">
     <configuration name="HospitalServer" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="alsclinic.server.HospitalServer" />
       <module name="ALS_Clinic" />
@@ -272,6 +286,17 @@
     <MESSAGE value="Javadocs revisados" />
     <MESSAGE value="Bitalino address" />
     <option name="LAST_COMMIT_MESSAGE" value="Bitalino address" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/alsclinic/server/ClientHandler.java</url>
+          <line>254</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

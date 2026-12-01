@@ -51,7 +51,18 @@ public class ClientHandler implements Runnable {
                 try {
                     JsonObject message = JsonParser.parseString(line).getAsJsonObject();
                     type = required(message, "type");
+                    if (Message.CHECK_PATIENT_ID.equals(type)) {
+                        String patientId = required(message, "patientId");
 
+                        boolean exists = storage.patientExists(patientId);
+
+                        JsonObject response = new JsonObject();
+                        response.addProperty("status", "OK");
+                        response.addProperty("exists", exists);
+
+                        output.println(response.toString());
+                        continue;
+                    }
                     if (isDoctorMessage(type)) {
                         JsonObject response = handleDoctorMessage(type, message);
                         output.println(response.toString());
@@ -101,7 +112,7 @@ public class ClientHandler implements Runnable {
 
                     output.println("OK");
                 } catch (RuntimeException | IOException e) {
-                    if (isDoctorMessage(type)) {
+                    if (isDoctorMessage(type) || Message.CHECK_PATIENT_ID.equals(type)) {
                         JsonObject response = new JsonObject();
                         response.addProperty("status", "ERROR");
                         response.addProperty("message", e.getMessage());

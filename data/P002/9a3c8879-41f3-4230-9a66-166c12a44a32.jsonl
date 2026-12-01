@@ -1,0 +1,5 @@
+{"type":"START_SESSION","patientId":"P002","sessionId":"9a3c8879-41f3-4230-9a66-166c12a44a32","startedAt":"2026-12-01T18:54:05.149368Z"}
+{"type":"PATIENT_REPORT","patientId":"P002","sessionId":"9a3c8879-41f3-4230-9a66-166c12a44a32","symptoms":"wekness","submittedAt":"2026-12-01T18:54:05.157407400Z"}
+{"type":"MEASUREMENT","patientId":"P002","sessionId":"9a3c8879-41f3-4230-9a66-166c12a44a32","signalType":"ECG","channel":"A2","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-12-01T18:54:05.160482100Z","simulated":true,"samples":[512,514,511]}
+{"type":"MEASUREMENT","patientId":"P002","sessionId":"9a3c8879-41f3-4230-9a66-166c12a44a32","signalType":"EMG","channel":"A1","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-12-01T18:54:05.160482100Z","simulated":true,"samples":[500,530,502]}
+{"type":"END_SESSION","patientId":"P002","sessionId":"9a3c8879-41f3-4230-9a66-166c12a44a32","endedAt":"2026-12-01T18:54:05.212940100Z"}
