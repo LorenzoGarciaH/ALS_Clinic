@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"alsclinic.common"},{"l":"alsclinic.doctor"},{"l":"alsclinic.patient"},{"l":"alsclinic.server"},{"l":"alsclinic.testing"},{"l":"bitalino"}];updateSearchResults();

@@ -1,0 +1,3 @@
+{"type":"START_SESSION","patientId":"1","sessionId":"d1bba3cc-1ec1-450d-9b97-cb1f8c8fe68f","startedAt":"2026-11-27T18:55:28.233918900Z"}
+{"type":"PATIENT_REPORT","patientId":"1","sessionId":"d1bba3cc-1ec1-450d-9b97-cb1f8c8fe68f","symptoms":"fever","submittedAt":"2026-11-27T18:55:28.284165900Z"}
+{"type":"MEASUREMENT","patientId":"1","sessionId":"d1bba3cc-1ec1-450d-9b97-cb1f8c8fe68f","eeg":[512,514,511],"emg":[500,530,502]}

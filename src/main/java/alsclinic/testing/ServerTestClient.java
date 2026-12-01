@@ -88,10 +88,10 @@ public class ServerTestClient {
                     invalidChannel.toString(),
                     true, writer, reader);
             // Test 9: Invalid sampling rate
-            JsonObject incalidRate= createMeasurement(patientId,sessionId);
-            incalidRate.addProperty("samplingRateHz", 500);
+            JsonObject invalidRate= createMeasurement(patientId,sessionId);
+            invalidRate.addProperty("samplingRateHz", 500);
             sendTest("Invalid sampling rate",
-                    incalidRate.toString(),
+                    invalidRate.toString(),
                     true, writer, reader);
             // Test 10: Invalid timestamp
             JsonObject invalidTimestamp=createMeasurement(patientId,sessionId);
@@ -218,7 +218,7 @@ public class ServerTestClient {
      *
      * @param testName test label printed to the console
      * @param message request payload to send as one line
-     * @param expectetError whether the reply should start with {@code Error}
+     * @param expectedError whether the reply should start with {@code Error}
      *        instead of equaling {@code OK}
      * @param output writer for the server connection
      * @param input reader for the server connection
@@ -227,7 +227,7 @@ public class ServerTestClient {
     private static void sendTest(
             String testName,
             String message,
-            boolean expectetError,
+            boolean expectedError,
             PrintWriter output,
             BufferedReader input) throws IOException {
 
@@ -248,7 +248,7 @@ public class ServerTestClient {
 
         System.out.println("Response: " + response);
         boolean passed;
-        if (expectetError) {
+        if (expectedError) {
             passed = response.startsWith("Error");
         } else {
             passed = response.equals("OK");
