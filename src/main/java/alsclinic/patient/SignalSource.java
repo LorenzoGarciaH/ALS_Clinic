@@ -11,16 +11,33 @@ import java.util.List;
  */
 public interface SignalSource extends AutoCloseable {
 
+    /**
+     * Returns the configured sampling frequency.
+     *
+     * @return samples per channel per second
+     */
     int getSamplingRateHz();
 
+    /**
+     * Returns the configured acquisition channels.
+     *
+     * @return channels in sample row order
+     */
     List<AcquisitionChannel> getChannels();
 
-    /** Starts acquiring. */
+    /**
+     * Starts acquiring samples.
+     *
+     * @throws BITalinoException if acquisition cannot start
+     */
     void start() throws BITalinoException;
 
     /**
      * Blocks until {@code nSamples} samples per channel are available.
-     * Throws if the device disconnects or stops sending data.
+     *
+     * @param nSamples number of samples to read per channel
+     * @return acquired sample block
+     * @throws BITalinoException if the request is invalid or acquisition fails
      */
     SignalBlock read(int nSamples) throws BITalinoException;
 

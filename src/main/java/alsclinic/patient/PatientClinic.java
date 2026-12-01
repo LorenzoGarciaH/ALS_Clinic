@@ -14,12 +14,27 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 
+/**
+ * Sends patient monitoring sessions to the hospital server.
+ */
 public class PatientClinic {
     private static final int REPLY_TIMEOUT_MS = 5000;
     private static final int SAMPLING_RATE_HZ = 1000;
     private static final Duration RECORDING_DURATION = Duration.ofSeconds(5);
     private static final Gson GSON = new Gson();
 
+    /**
+     * Starts a session, sends the symptom report and measurements, and ends the session.
+     * The {@code als.server.host} and {@code als.server.port} system properties
+     * select the server and default to {@code localhost} and {@code 9000}.
+     * Set {@code als.bitalino.address} to capture signals from a BITalino device.
+     * A blank address sends built-in sample data.
+     *
+     * @param patientId patient identifier
+     * @param sessionId monitoring session identifier
+     * @param symptoms patient-reported symptoms
+     * @throws IOException if acquisition or communication fails, or the server rejects a message
+     */
     public void submitSession(String patientId, String sessionId, String symptoms)
             throws IOException {
         String serverHost = System.getProperty("als.server.host", "localhost");

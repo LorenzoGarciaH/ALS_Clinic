@@ -5,8 +5,16 @@ import java.util.Scanner;
 import java.util.UUID;
 
 
+/**
+ * Console entry point for submitting a patient monitoring session.
+ */
 public class PatientApp {
 
+    /**
+     * Prompts for a patient ID and symptoms, creates a session ID, and submits the session.
+     *
+     * @param args command-line arguments, which this application ignores
+     */
     public static void main(String[] args) {
         Scanner console = new Scanner(System.in);
 

@@ -1,22 +1,31 @@
 package bitalino;
 
 
-/// A frame returned by Bitalino.read()
+/**
+ * One acquisition frame returned by {@link Bitalino#read(int)}.
+ */
 public class Frame {
-    /// CRC4 check function result for the frame
+    /**
+     * Four-bit cyclic redundancy check value.
+     */
     public int CRC;
 
-    /// %Frame sequence number (0...15).
-    /// This number is incremented by 1 on each consecutive frame, and it overflows to 0 after 15 (it is a 4-bit number).
-    /// This number can be used to detect if frames were dropped while transmitting data.
+    /**
+     * Four-bit sequence number that increments from 0 to 15 and wraps to 0.
+     * Gaps can indicate lost frames.
+     */
     public int seq;
 
-    /// Array of analog inputs values (0...1023 on the first 4 channels and 0...63 on the remaining channels)
+    /**
+     * Analog samples in acquisition order. The first four positions hold 10-bit
+     * values and the remaining positions hold 6-bit values.
+     */
     public int [] analog = new int[6];
 
-    /// Array of digital ports states (false for low level or true for high level).
-    /// On original %Bitalino, the array contents are: I1 I2 I3 I4.
-    /// On %Bitalino (r)evolution, the array contents are: I1 I2 O1 O2.
+    /**
+     * Digital port states, where 0 is low and 1 is high. The original BITalino
+     * reports I1, I2, I3, and I4. BITalino (r)evolution reports I1, I2, O1, and O2.
+     */
     public int [] digital = new int[4];
 
 }

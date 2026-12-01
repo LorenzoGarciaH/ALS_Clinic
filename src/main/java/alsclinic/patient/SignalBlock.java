@@ -24,17 +24,31 @@ public record SignalBlock(Instant acquisitionStart,
                           int[][] raw,
                           int droppedFrames) {
 
+    /**
+     * Returns the number of samples in the first channel.
+     *
+     * @return samples per channel, or zero when there are no channels
+     */
     public int sampleCount() {
         return raw.length == 0 ? 0 : raw[0].length;
     }
 
-    /** Time of the first sample of this block. */
+    /**
+     * Calculates the first sample's timestamp from the sample index and rate.
+     *
+     * @return time of the first sample
+     */
     public Instant firstSampleTime() {
         long nanos = Math.round(firstSampleIndex * 1e9 / samplingRateHz);
         return acquisitionStart.plus(Duration.ofNanos(nanos));
     }
 
-    /** Raw samples of a sensor, or null if that sensor is not in this block. */
+    /**
+     * Finds the raw samples for the first channel of the requested sensor type.
+     *
+     * @param sensor sensor type to look up
+     * @return the underlying sample array, or {@code null} if the sensor is absent
+     */
     public int[] rawOf(SensorType sensor) {
         for (int c = 0; c < channels.size(); c++) {
             if (channels.get(c).sensor() == sensor) {
@@ -44,7 +58,12 @@ public record SignalBlock(Instant acquisitionStart,
         return null;
     }
 
-    /** Samples of a sensor converted to its physical unit, or null if not present. */
+    /**
+     * Converts samples from the first channel of the requested sensor type.
+     *
+     * @param sensor sensor type to look up
+     * @return samples in the sensor's physical unit, or {@code null} if the sensor is absent
+     */
     public double[] physicalOf(SensorType sensor) {
         int[] r = rawOf(sensor);
         return r == null ? null : sensor.toPhysical(r);

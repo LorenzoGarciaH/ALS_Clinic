@@ -7,14 +7,28 @@ package alsclinic.patient;
  * Transfer function from the Bitalino sensor datasheets:
  *   value = ((ADC / 2^n) - 1/2) * VCC / G_sensor
  * with n = 10 bits, VCC = 3.3 V.
- * check sensors
  */
 public enum SensorType {
+    /**
+     * Electromyography sensor.
+     */
     EMG("EMG", 0, 1009.0, 1e3, "mV"),
+    /**
+     * Electrocardiography sensor.
+     */
     ECG("ECG", 1, 1100.0, 1e3, "mV"),
+    /**
+     * Electroencephalography sensor.
+     */
     EEG("EEG", 3, 41782.0, 1e6, "uV");
 
+    /**
+     * Sensor supply voltage in volts.
+     */
     public static final double VCC = 3.3;
+    /**
+     * Resolution in bits of the analog inputs used for acquisition.
+     */
     public static final int ADC_BITS = 10;
     private static final double ADC_RANGE = 1 << ADC_BITS; // 1024
 
@@ -32,21 +46,50 @@ public enum SensorType {
         this.unit = unit;
     }
 
+    /**
+     * Returns the sensor label.
+     *
+     * @return short sensor label
+     */
     public String getLabel() { return label; }
 
-    /** 0-based analog input (0 = A1 ... 3 = A4). */
+    /**
+     * Returns the default analog input for this sensor.
+     *
+     * @return zero-based input index from 0 for A1 to 3 for A4
+     */
     public int getDefaultAnalogInput() { return defaultAnalogInput; }
 
+    /**
+     * Returns the gain used in the sensor's conversion formula.
+     *
+     * @return sensor gain
+     */
     public double getGain() { return gain; }
 
-    /** Physical unit of {@link #toPhysical(int)}: "mV" or "uV". */
+    /**
+     * Returns the unit used for converted samples.
+     *
+     * @return {@code mV} or {@code uV}
+     */
     public String getUnit() { return unit; }
 
-    /** Converts one raw ADC sample (0..1023) into the sensor's physical unit. */
+    /**
+     * Converts a raw ADC sample into the sensor's physical unit.
+     *
+     * @param adc raw ADC value from 0 to 1023
+     * @return converted sample
+     */
     public double toPhysical(int adc) {
         return ((adc / ADC_RANGE) - 0.5) * VCC / gain * unitScale;
     }
 
+    /**
+     * Converts an array of raw ADC samples into the sensor's physical unit.
+     *
+     * @param adc raw ADC samples
+     * @return new array of converted samples
+     */
     public double[] toPhysical(int[] adc) {
         double[] out = new double[adc.length];
         for (int i = 0; i < adc.length; i++) {

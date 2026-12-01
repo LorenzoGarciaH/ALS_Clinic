@@ -11,9 +11,21 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.UUID;
 
+/**
+ * Standalone test client that checks how a running hospital server handles
+ * valid and invalid patient messages. It sends a complete test session, which
+ * the server may persist under the {@code TEST_VALID} patient identifier.
+ */
 public class ServerTestClient {
     private static int passedTests=0;
     private static int failedTests=0;
+    /**
+     * Runs the test cases over a single TCP connection and prints the results.
+     * The {@code als.server.host} and {@code als.server.port} system properties
+     * select the server and default to {@code localhost} and {@code 9000}.
+     *
+     * @param arg command-line arguments, which this client ignores
+     */
     public static void main(String[] arg){
         String serverHost=System.getProperty("als.server.host","localhost");
         int serverPort=Integer.getInteger("als.server.port",9000);
@@ -174,6 +186,13 @@ public class ServerTestClient {
             System.out.println("Test failed: "+e.getMessage());
         }
     }
+    /**
+     * Builds a valid simulated ECG measurement for use as a test payload.
+     *
+     * @param patientId patient identifier to include in the message
+     * @param sessionId session identifier to include in the message
+     * @return a new JSON measurement with three sample values
+     */
     private static JsonObject createMeasurement(String patientId, String sessionId){
         JsonObject measurement=new JsonObject();
         measurement.addProperty("type","MEASUREMENT");
@@ -193,6 +212,18 @@ public class ServerTestClient {
         measurement.add("samples",samples);
         return measurement;
     }
+    /**
+     * Sends one test message and records whether the server reply matches the
+     * expected result.
+     *
+     * @param testName test label printed to the console
+     * @param message request payload to send as one line
+     * @param expectetError whether the reply should start with {@code Error}
+     *        instead of equaling {@code OK}
+     * @param output writer for the server connection
+     * @param input reader for the server connection
+     * @throws IOException if sending or reading fails, or the server closes the connection
+     */
     private static void sendTest(
             String testName,
             String message,

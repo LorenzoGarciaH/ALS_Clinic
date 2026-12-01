@@ -48,6 +48,9 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.Vector;
 
+/**
+ * Bluetooth client for configuring a BITalino device and reading acquisition frames.
+ */
 public class Bitalino {
     /// Array with the list of analog inputs to be acquired from the device (auxiliary variable)
     private int[] analogChannels = null;
@@ -66,17 +69,29 @@ public class Bitalino {
     private volatile boolean acquiring = false;
 
 
+    /**
+     * Creates a BITalino client with no device connection.
+     */
     public Bitalino() {}
 
+    /**
+     * Checks the standard BITalino sampling rates.
+     *
+     * @param samplingRate sampling frequency in hertz
+     * @return {@code true} for 1, 10, 100, or 1000 Hz
+     */
     public static boolean isSuportedSamplingRate(int samplingRate){
         return samplingRate==1||samplingRate==10||samplingRate==100||samplingRate==1000;
     }
 
+    /**
+     * Searches for nearby Bluetooth devices named BITalino.
+     *
+     * @return discovered BITalino devices
+     * @throws InterruptedException if the waiting thread is interrupted
+     */
     public Vector<RemoteDevice> findDevices() throws InterruptedException
     {
-        /** Searches for Bluetooth devices in range.
-         * \return a list of found devices with the name Bitalino
-         */
         DeviceDiscoverer finder = new  DeviceDiscoverer();
         while (finder.inqStatus == null)
         {
@@ -86,19 +101,37 @@ public class Bitalino {
         return finder.remoteDevices;
 
     }
+    /**
+     * Reports whether the connection and both streams are initialized.
+     *
+     * @return {@code true} if all connection resources are present
+     */
     public boolean isOpen()
     {
         return hSocket != null && iStream != null && oStream != null;
     }
 
+    /**
+     * Reports the local acquisition state.
+     *
+     * @return {@code true} if acquisition is active
+     */
     public boolean isAcquiring()
     {
         return acquiring;
     }
 
-    /// Sampling rates supported by the device (Hz)
+    /**
+     * Sampling rates supported by the device, in hertz.
+     */
     public static final int[] SUPPORTED_SAMPLING_RATES = {1, 10, 100, 1000};
 
+    /**
+     * Checks whether a rate occurs in {@link #SUPPORTED_SAMPLING_RATES}.
+     *
+     * @param samplingRate sampling frequency in hertz
+     * @return {@code true} if the rate is in the array
+     */
     public static boolean isSupportedSamplingRate(int samplingRate)
     {
         for (int r : SUPPORTED_SAMPLING_RATES)
@@ -109,34 +142,26 @@ public class Bitalino {
     }
 
 
+    /**
+     * Connects to a device at 1000 Hz.
+     *
+     * @param macAdd Bluetooth MAC address, with or without colon separators
+     * @throws BITalinoException if the address is invalid or the connection cannot be opened or configured
+     */
     public void open(String macAdd) throws Throwable
     {
-        /** Connects to a %Bitalino device.
-         * \param[in] macAdd The device Bluetooth MAC address ("xx:xx:xx:xx:xx:xx")
-
-         * \exception BITalinoErrorTypes (BITalinoErrorTypes.MACADDRESS_NOT_VALID)
-         * \exception BITalinoErrorTypes (BITalinoErrorTypes.SAMPLING_RATE_NOT_DEFINED)
-         * \exception IllegalArgumentException
-         * \exception ConnectionNotFoundException
-         * \exception IOException
-         * \exception SecurityException
-         */
         open(macAdd, 1000);
     }
 
+    /**
+     * Connects to a device and sets its sampling rate.
+     *
+     * @param macAdd Bluetooth MAC address, with or without colon separators
+     * @param samplingRate sampling frequency in hertz (1, 10, 100, or 1000)
+     * @throws BITalinoException if the address or rate is invalid, or the connection fails
+     */
     public void open(String macAdd, int samplingRate) throws BITalinoException
     {
-        /** Connects to a %Bitalino device.
-         * \param[in] macAdd The device Bluetooth MAC address ("xx:xx:xx:xx:xx:xx")
-         * \param[in] samplingRate Sampling rate in Hz. Accepted values are 1, 10, 100 or 1000 Hz. Default value is 1000 Hz.
-
-         * \exception BITalinoErrorTypes (BITalinoErrorTypes.MACADDRESS_NOT_VALID)
-         * \exception BITalinoErrorTypes (BITalinoErrorTypes.SAMPLING_RATE_NOT_DEFINED)
-         * \exception IllegalArgumentException
-         * \exception ConnectionNotFoundException
-         * \exception IOException
-         * \exception SecurityException
-         */
         if (macAdd.split(":").length > 1)
         {
             macAdd = macAdd.replace(":", "");
@@ -192,13 +217,15 @@ public class Bitalino {
         }
     }
 
+    /**
+     * Starts acquisition and stores values in each frame in ascending input order.
+     *
+     * @param anChannels distinct zero-based analog inputs (0 through 5 for A1 through A6)
+     * @throws BITalinoException if the input list is invalid, the device is disconnected,
+     *         acquisition is already active, or the start command fails
+     */
     public void start(int[] anChannels) throws BITalinoException
     {
-        /** Starts a signal acquisition from the device.
-         * \param[in] anChannels Set of channels to acquire. Accepted channels are 0...5 for inputs A1...A6.
-         * The channels are sorted: Frame.analog[0] is always the lowest input requested.
-         * \exception BITalinoException ANALOG_CHANNELS_NOT_VALID, BT_DEVICE_NOT_CONNECTED, DEVICE_NOT_IDLE
-         */
         if (!isOpen())
         {
             throw new BITalinoException(BITalinoErrorTypes.BT_DEVICE_NOT_CONNECTED);
@@ -246,11 +273,13 @@ public class Bitalino {
         }
         acquiring = true;
     }
+    /**
+     * Stops an active acquisition. If acquisition is idle, this method returns immediately.
+     *
+     * @throws BITalinoException if the stop command cannot be sent
+     */
     public void stop() throws BITalinoException
     {
-        /** Stops a signal acquisition.
-         * \exception BITalinoException (BITalinoErrorTypes.BT_DEVICE_NOT_CONNECTED)
-         */
         if (!acquiring)
         {
             return;
@@ -266,11 +295,14 @@ public class Bitalino {
         }
     }
 
+    /**
+     * Attempts to stop any active acquisition and releases the Bluetooth resources.
+     * This method can be called repeatedly, including before a connection is opened.
+     *
+     * @throws BITalinoException retained in the method signature for compatibility
+     */
     public void close() throws BITalinoException
     {
-        /** Disconnects from a %BITalino device. If an acquisition is running, it is stopped.
-         * Safe to call more than once and on a device that never opened.
-         */
         if (acquiring && oStream != null)
         {
             try
@@ -295,13 +327,14 @@ public class Bitalino {
         hSocket = null;
     }
 
+    /**
+     * Sends one command byte to the connected device and pauses briefly.
+     *
+     * @param data command value, whose low eight bits are sent
+     * @throws BITalinoException if the command cannot be sent or the wait is interrupted
+     */
     public void Write(int data) throws BITalinoException
     {
-        /**
-         * Send a command to Bitalino
-         * \param[in] data Byte corresponding to the command to be sent to the %Bitalino device
-         * \exception BITalinoException (BITalinoErrorTypes.LOST_COMMUNICATION)
-         */
         try
         {
             oStream.write(data);
@@ -395,15 +428,16 @@ public class Bitalino {
         }
     }
 
+    /**
+     * Reads the requested number of frames from the device during an active acquisition.
+     * This method blocks while waiting for bytes from the device.
+     *
+     * @param nSamples number of frames to read
+     * @return array containing the requested frames in acquisition order
+     * @throws BITalinoException if reading or decoding fails
+     */
     public Frame[] read(int nSamples) throws BITalinoException
     {
-        /** Reads acquisition frames from the device.
-         * This method returns when all requested frames are received from the device, or when a receive timeout occurs.
-         * \param[in] nSamples Number of frames that should be read from the device.
-         * \return Vector of frames obtained from the device.
-         * \remarks If a problem occurred, the size of the frames vector  is lower than the frames vector size. This method must be called only during an acquisition.
-         * \exception BITalinoException (BITalinoErrorTypes.LOST_COMMUNICATION)
-         */
         try
         {
             Frame[] frames = new Frame[nSamples];

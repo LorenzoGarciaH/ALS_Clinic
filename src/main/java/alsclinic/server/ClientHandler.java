@@ -17,13 +17,27 @@ import java.time.format.DateTimeParseException;
 import alsclinic.common.Message;
 
 
+/**
+ * Handles one client connection to the hospital server.
+ */
 public class ClientHandler implements Runnable {
     private final Socket socket;
     private final DataStorage storage;
+    /**
+     * Creates a handler for a connected client.
+     *
+     * @param socket connected client socket, which the handler closes when it finishes
+     * @param storage shared store for session messages and clinical annotations
+     */
     public ClientHandler(Socket socket, DataStorage storage) {
         this.socket = socket;
         this.storage = storage;
     }
+    /**
+     * Reads one UTF-8 JSON request per line, validates and stores patient
+     * messages, and answers doctor requests. If the connection ends with an
+     * open patient session, attempts to record the interruption.
+     */
     @Override
     public void run() {
         String activePatientId = null;

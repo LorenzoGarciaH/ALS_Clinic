@@ -6,13 +6,29 @@ import java.nio.file.Path;
 import java.security.GeneralSecurityException;
 import java.util.Arrays;
 
+/**
+ * Runs the terminal commands for inspecting and shutting down the hospital server.
+ */
 public class AdminConsole implements Runnable {
     private final HospitalServer server;
 
+    /**
+     * Creates a console for the given server.
+     *
+     * @param server server whose connections and shutdown are managed
+     */
     public AdminConsole(HospitalServer server) {
         this.server = server;
     }
 
+    /**
+     * Reads commands from the terminal until input ends or shutdown is requested.
+     * The {@code start} command reports the connection count. The {@code exit}
+     * command verifies the administrator password and asks for confirmation if
+     * clients are connected. The {@code als.admin.verifier} system property
+     * selects the verifier file and defaults to {@code als-admin.verifier} in
+     * the user's home directory.
+     */
     @Override
     public void run() {
         Console console = System.console();

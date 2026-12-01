@@ -23,16 +23,49 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * The source is always stopped at the end; it is NOT closed (the caller owns it).
  */
 public class AcquisitionRecorder {
-    public enum EndReason { DURATION_REACHED, STOPPED_BY_PATIENT, DEVICE_ERROR, SEND_ERROR }
+    /** Reasons why a recording can end. */
+    public enum EndReason {
+        /** The recording reached its configured duration. */
+        DURATION_REACHED,
+        /** The patient requested an early stop. */
+        STOPPED_BY_PATIENT,
+        /** The source failed to start or read samples. */
+        DEVICE_ERROR,
+        /** The listener reported an I/O failure. */
+        SEND_ERROR
+    }
 
+    /**
+     * Receives a block each time the recorder reads samples from the source.
+     */
     @FunctionalInterface
     public interface BlockListener {
+        /**
+         * Processes a block of acquired samples.
+         *
+         * @param block acquired sample block
+         * @throws IOException if the block cannot be processed or sent
+         */
         void onBlock(SignalBlock block) throws IOException;
     }
 
-    /** Summary of a finished acquisition. {@code error} is null unless something failed. */
+    /**
+     * Summary of a completed acquisition.
+     *
+     * @param reason reason the recording ended
+     * @param start time the recorder began the acquisition attempt
+     * @param end time the recording finished
+     * @param samplesPerChannel number of samples read per channel
+     * @param droppedFrames number of missing frames reported by the blocks
+     * @param error acquisition or listener failure, or {@code null} on success
+     */
     public record Result(EndReason reason, Instant start, Instant end,
                          long samplesPerChannel, long droppedFrames, Exception error) {
+        /**
+         * Checks whether the recording reached its duration or was stopped by the patient.
+         *
+         * @return {@code true} if the recording ended for either reason
+         */
         public boolean isSuccessful() {
             return reason == EndReason.DURATION_REACHED || reason == EndReason.STOPPED_BY_PATIENT;
         }
@@ -41,11 +74,19 @@ public class AcquisitionRecorder {
     private final AtomicBoolean stopRequested = new AtomicBoolean(false);
     private final double blockSeconds;
 
+    /**
+     * Creates a recorder that reads one second of samples per block by default.
+     */
     public AcquisitionRecorder() {
         this(1.0);
     }
 
-    /** @param blockSeconds how much data each block (and each MEASUREMENT message) contains */
+    /**
+     * Creates a recorder with a configurable block duration.
+     *
+     * @param blockSeconds target number of seconds of samples per full block
+     * @throws IllegalArgumentException if the block duration is zero or negative
+     */
     public AcquisitionRecorder(double blockSeconds) {
         if (blockSeconds <= 0) {
             throw new IllegalArgumentException("Block length must be positive");
@@ -53,15 +94,21 @@ public class AcquisitionRecorder {
         this.blockSeconds = blockSeconds;
     }
 
-    /** Can be called from another thread (e.g. when the patient presses Enter). */
+    /**
+     * Requests a stop before the next block is read. This method can be called
+     * from another thread.
+     */
     public void requestStop() {
         stopRequested.set(true);
     }
 
     /**
-     * @param source      the Bitalino or the simulator (must be open)
-     * @param maxDuration automatic end after this time; null = run until {@link #requestStop()}
-     * @param listener    receives each block in order
+     * Reads blocks from the source and passes them to the listener in order.
+     *
+     * @param source open signal source
+     * @param maxDuration target recording duration, or {@code null} to omit the duration limit
+     * @param listener callback that receives each block
+     * @return recording outcome, sample counts, and any acquisition or listener error
      */
     public Result record(SignalSource source, Duration maxDuration, BlockListener listener) {
         stopRequested.set(false);

@@ -8,6 +8,13 @@ package alsclinic.patient;
  */
 public record AcquisitionChannel(SensorType sensor, int analogInput) {
 
+    /**
+     * Creates a channel for a sensor on a 10-bit analog input.
+     *
+     * @param sensor sensor assigned to the input
+     * @param analogInput zero-based analog input index from 0 to 3
+     * @throws IllegalArgumentException if the sensor is null or the input is outside this range
+     */
     public AcquisitionChannel {
         if (sensor == null) {
             throw new IllegalArgumentException("Sensor type is required");
@@ -18,12 +25,22 @@ public record AcquisitionChannel(SensorType sensor, int analogInput) {
         }
     }
 
-    /** Uses the sensor's default input (see {@link SensorType}). */
+    /**
+     * Creates a channel on the sensor's default analog input.
+     *
+     * @param sensor sensor assigned to the input
+     * @return channel configured for the sensor's default input
+     * @throws NullPointerException if the sensor is null
+     */
     public static AcquisitionChannel of(SensorType sensor) {
         return new AcquisitionChannel(sensor, sensor.getDefaultAnalogInput());
     }
 
-    /** Human-readable input name, e.g. "A1". */
+    /**
+     * Returns the label printed for the analog input.
+     *
+     * @return input label from {@code A1} to {@code A4}
+     */
     public String inputName() {
         return "A" + (analogInput + 1);
     }

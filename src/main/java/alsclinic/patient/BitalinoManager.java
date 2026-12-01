@@ -52,6 +52,7 @@ public class BitalinoManager implements SignalSource {
      * @param bluetoothAddress MAC address "xx:xx:xx:xx:xx:xx"
      * @param samplingRateHz   1, 10, 100 or 1000 (use 1000 for EMG/EEG)
      * @param channels         signals to acquire, each on a different input A1..A4
+     * @throws BITalinoException if the rate or channels are invalid or the connection fails
      */
     public BitalinoManager(String bluetoothAddress, int samplingRateHz, List<AcquisitionChannel> channels)
             throws BITalinoException {
@@ -92,10 +93,20 @@ public class BitalinoManager implements SignalSource {
         return channels;
     }
 
+    /**
+     * Returns the number of missing frames detected during acquisition.
+     *
+     * @return frames lost according to the device's sequence numbers
+     */
     public long getTotalDroppedFrames() {
         return totalDroppedFrames;
     }
 
+    /**
+     * Checks whether the device connection is open.
+     *
+     * @return {@code true} if this source is open and the device reports an open connection
+     */
     public boolean isConnected() {
         return !closed && device.isOpen();
     }

@@ -5,7 +5,18 @@ import com.google.gson.JsonObject;
 import java.io.IOException;
 import java.util.Scanner;
 
+/**
+ * Console application for viewing patients, sessions, and session histories
+ * from the hospital server and adding clinical annotations.
+ */
 public class DoctorApp {
+    /**
+     * Connects to the hospital server and displays the interactive menu.
+     * The {@code als.server.host} and {@code als.server.port} system properties
+     * set the destination. The default is {@code localhost} on port {@code 9000}.
+     *
+     * @param args command-line arguments, which this application ignores
+     */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         String serverHost=System.getProperty("als.server.host","localhost");

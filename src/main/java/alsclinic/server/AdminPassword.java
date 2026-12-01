@@ -14,6 +14,9 @@ import java.util.Arrays;
 import java.util.Base64;
 import java.util.List;
 
+/**
+ * Creates and checks administrator password verifier files.
+ */
 public final class AdminPassword {
     private static final int ITERATIONS = 600_000;
     private static final int SALT_BYTES = 16;
@@ -22,6 +25,13 @@ public final class AdminPassword {
     private AdminPassword() {
     }
 
+    /**
+     * Prompts for an administrator password in the terminal. With a file path
+     * alone, creates a verifier file. With {@code --verify} followed by a path,
+     * checks the entered password against the existing file.
+     *
+     * @param args verifier file path, optionally preceded by {@code --verify}
+     */
     public static void main(String[] args) {
         Console console = System.console();
         boolean verifyOnly = args.length == 2 && "--verify".equals(args[0]);
@@ -73,6 +83,15 @@ public final class AdminPassword {
         }
     }
 
+    /**
+     * Checks a password against the stored verifier.
+     *
+     * @param password password to check
+     * @param file path to the verifier file
+     * @return {@code true} if the password matches
+     * @throws IOException if the file cannot be read or its format is invalid
+     * @throws GeneralSecurityException if the password key cannot be derived
+     */
     public static boolean verify(char[] password, Path file)
             throws IOException, GeneralSecurityException {
         List<String> lines = Files.readAllLines(file);

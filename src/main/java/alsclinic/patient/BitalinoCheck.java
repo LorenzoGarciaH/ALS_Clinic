@@ -20,6 +20,11 @@ public class BitalinoCheck {
     private static final int SAMPLING_RATE_HZ = 1000;
     private static final Duration DURATION = Duration.ofSeconds(10);
 
+    /**
+     * Runs a short acquisition and prints signal statistics for each block.
+     *
+     * @param args command-line arguments, with the device Bluetooth MAC address first
+     */
     public static void main(String[] args) {
         if (args.length == 0) {
             System.out.println("Give the BITalino MAC address as program argument, e.g. 20:16:02:14:75:76");

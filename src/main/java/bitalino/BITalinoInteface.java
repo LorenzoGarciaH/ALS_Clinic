@@ -5,9 +5,21 @@ import java.util.Vector;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * Standalone example that discovers nearby devices and prints acquired BITalino samples.
+ */
 public class BITalinoInteface {
+    /**
+     * Most recently acquired block of frames.
+     */
     public static Frame[] frame;
 
+    /**
+     * Prints discovered devices, connects to the address configured in the
+     * example, and prints samples from analog inputs A2 and A6.
+     *
+     * @param args command-line arguments, which this example ignores
+     */
     public static void main(String[] args) {
 
         Bitalino bitalino = null;

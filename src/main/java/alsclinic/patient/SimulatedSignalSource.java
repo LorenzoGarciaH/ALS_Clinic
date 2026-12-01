@@ -30,11 +30,26 @@ public class SimulatedSignalSource implements SignalSource {
     private boolean acquiring;
     private boolean closed;
 
+    /**
+     * Creates a simulator that runs until it is stopped or closed.
+     *
+     * @param samplingRateHz sampling frequency in hertz
+     * @param channels channels to simulate
+     * @throws IllegalArgumentException if the rate is unsupported or the channel list is null or empty
+     */
     public SimulatedSignalSource(int samplingRateHz, List<AcquisitionChannel> channels) {
         this(samplingRateHz, channels, -1);
     }
 
-    /** @param disconnectAfterSeconds simulate a disconnection after this many seconds (&lt;= 0 = never) */
+    /**
+     * Creates a simulator with an optional simulated disconnection.
+     *
+     * @param samplingRateHz sampling frequency of 1, 10, 100, or 1000 Hz
+     * @param channels channels to simulate
+     * @param disconnectAfterSeconds elapsed acquisition time after which a read fails,
+     *        or a nonpositive value to disable simulated disconnections
+     * @throws IllegalArgumentException if the rate is unsupported or the channel list is null or empty
+     */
     public SimulatedSignalSource(int samplingRateHz, List<AcquisitionChannel> channels, double disconnectAfterSeconds) {
         if (!Bitalino.isSupportedSamplingRate(samplingRateHz)) {
             throw new IllegalArgumentException("Sampling rate must be 1, 10, 100 or 1000 Hz");
