@@ -1,37 +1,32 @@
 package bitalino;
 
-import javax.bluetooth.RemoteDevice;
-import java.util.Vector;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Standalone example that discovers nearby devices and prints acquired BITalino samples.
+ * Standalone example that connects to a BITalino device and prints acquired samples.
  */
-public class BITalinoInteface {
+public class BITalinoInterface {
     /**
      * Most recently acquired block of frames.
      */
     public static Frame[] frame;
 
     /**
-     * Prints discovered devices, connects to the address configured in the
-     * example, and prints samples from analog inputs A2 and A6.
+     * Connects to the specified device and prints samples from analog inputs A2 and A6.
      *
-     * @param args command-line arguments, which this example ignores
+     * @param args command-line arguments, with the device Bluetooth MAC address first
      */
     public static void main(String[] args) {
+        if (args.length != 1 || !args[0].matches("(?i)([0-9a-f]{12}|[0-9a-f]{2}(:[0-9a-f]{2}){5})")) {
+            System.err.println("Usage: BITalinoInterface <Bluetooth MAC address>");
+            return;
+        }
 
         Bitalino bitalino = null;
         try {
             bitalino = new Bitalino();
-            // find devices
-            //Only works on some OS
-            Vector<RemoteDevice> devices = bitalino.findDevices();
-            System.out.println(devices);
-
-            //You need TO CHANGE THE MAC ADDRESS
-            String macAddress = "20:16:02:14:75:76";
+            String macAddress = args[0];
             int SamplingRate = 10;
             bitalino.open(macAddress, SamplingRate);
 
@@ -40,17 +35,16 @@ public class BITalinoInteface {
             int[] channelsToAcquire = {1, 5};
             bitalino.start(channelsToAcquire);
 
-            //read 10000 samples
-            for (int j = 0; j < 10000000; j++) {
-
-                //Read a block of 100 samples
-                frame = bitalino.read(10);
+            int blockSize = 10;
+            int sampleCount = 10_000;
+            for (int offset = 0; offset < sampleCount; offset += blockSize) {
+                frame = bitalino.read(blockSize);
 
                 System.out.println("size block: " + frame.length);
 
                 //Print the samples
                 for (int i = 0; i < frame.length; i++) {
-                    System.out.println((j * 100 + i) + " seq: " + frame[i].seq + " "
+                    System.out.println((offset + i) + " seq: " + frame[i].seq + " "
                                     + frame[i].analog[0] + " "
                                     + frame[i].analog[1] + " "
                             //  + frame[i].analog[2] + " "
@@ -64,9 +58,7 @@ public class BITalinoInteface {
             //stop acquisition
             bitalino.stop();
         } catch (BITalinoException ex) {
-            Logger.getLogger(BITalinoInteface.class.getName()).log(Level.SEVERE, null, ex);
-        } catch (Throwable ex) {
-            Logger.getLogger(BITalinoInteface.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(BITalinoInterface.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 //close bluetooth connection
@@ -74,7 +66,7 @@ public class BITalinoInteface {
                     bitalino.close();
                 }
             } catch (BITalinoException ex) {
-                Logger.getLogger(BITalinoInteface.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(BITalinoInterface.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
 

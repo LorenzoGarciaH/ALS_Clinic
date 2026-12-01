@@ -1,0 +1,5 @@
+{"type":"START_SESSION","patientId":"P0123","sessionId":"a9bb3c6f-7c0a-4a6b-9120-e551ecc0856c","startedAt":"2026-12-01T17:25:01.741761900Z"}
+{"type":"PATIENT_REPORT","patientId":"P0123","sessionId":"a9bb3c6f-7c0a-4a6b-9120-e551ecc0856c","symptoms":"weak","submittedAt":"2026-12-01T17:25:01.771965700Z"}
+{"type":"MEASUREMENT","patientId":"P0123","sessionId":"a9bb3c6f-7c0a-4a6b-9120-e551ecc0856c","signalType":"ECG","channel":"A2","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-12-01T17:25:01.794378500Z","simulated":true,"samples":[512,514,511]}
+{"type":"MEASUREMENT","patientId":"P0123","sessionId":"a9bb3c6f-7c0a-4a6b-9120-e551ecc0856c","signalType":"EMG","channel":"A1","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-12-01T17:25:01.794378500Z","simulated":true,"samples":[500,530,502]}
+{"type":"END_SESSION","patientId":"P0123","sessionId":"a9bb3c6f-7c0a-4a6b-9120-e551ecc0856c","endedAt":"2026-12-01T17:25:01.840702500Z"}

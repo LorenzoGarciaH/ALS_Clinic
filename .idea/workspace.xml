@@ -4,8 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c1fe050d-c8ca-43da-af48-79aeb9caa17d" name="Changes" comment="tests">
+    <list default="true" id="1c73b3e7-ab27-4234-a56e-6739ef7cf2b1" name="Changes" comment="Bitalino address">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/bitalino/BITalinoInteface.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/bitalino/BitalinoManager.class" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,7 +86,7 @@
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
-  <component name="RunManager" selected="Application.PatientApp">
+  <component name="RunManager" selected="Application.HospitalServer">
     <configuration name="HospitalServer" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="alsclinic.server.HospitalServer" />
       <module name="ALS_Clinic" />
@@ -102,7 +104,6 @@
     <configuration name="PatientApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="alsclinic.patient.PatientApp" />
       <module name="ALS_Clinic" />
-      <option name="PROGRAM_PARAMETERS" value="0C:43:14:24:78:E8" />
       <option name="VM_PARAMETERS" value="-Dals.server.host=127.0.0.1 -Dals.server.port=9000" />
       <extension name="coverage">
         <pattern>
@@ -120,8 +121,8 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.PatientApp" />
         <item itemvalue="Application.HospitalServer" />
+        <item itemvalue="Application.PatientApp" />
       </list>
     </recent_temporary>
   </component>
@@ -226,12 +227,13 @@
       <option name="project" value="LOCAL" />
       <updated>1796142616020</updated>
     </task>
-    <task id="LOCAL-00011" summary="tests">
-      <created>1796146823915</created>
+    <task id="LOCAL-00011" summary="Bitalino address">
+      <option name="closed" value="true" />
+      <created>1796146707146</created>
       <option name="number" value="00011" />
       <option name="presentableId" value="LOCAL-00011" />
       <option name="project" value="LOCAL" />
-      <updated>1796146823915</updated>
+      <updated>1796146707146</updated>
     </task>
     <option name="localTasksCounter" value="12" />
     <servers />
@@ -272,8 +274,8 @@
     <MESSAGE value="Comit adminpassword prueba" />
     <MESSAGE value="Lista Final Completada" />
     <MESSAGE value="Javadocs revisados" />
-    <MESSAGE value="tests" />
-    <option name="LAST_COMMIT_MESSAGE" value="tests" />
+    <MESSAGE value="Bitalino address" />
+    <option name="LAST_COMMIT_MESSAGE" value="Bitalino address" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

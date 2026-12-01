@@ -1,0 +1,3 @@
+{"type":"START_SESSION","patientId":"P015","sessionId":"7dac1b4d-18c6-49c4-b7b9-271f4ee92cf0","startedAt":"2026-12-01T18:03:45.384823900Z"}
+{"type":"PATIENT_REPORT","patientId":"P015","sessionId":"7dac1b4d-18c6-49c4-b7b9-271f4ee92cf0","symptoms":"weak","submittedAt":"2026-12-01T18:03:45.472893Z"}
+{"type":"SESSION_INTERRUPTED","patientId":"P015","sessionId":"7dac1b4d-18c6-49c4-b7b9-271f4ee92cf0","detectedAt":"2026-12-01T18:03:53.724396900Z","reason":"connection_closed_before_end"}
