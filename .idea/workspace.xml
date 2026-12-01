@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1c73b3e7-ab27-4234-a56e-6739ef7cf2b1" name="Changes" comment="Javadocs revisados">
-      <change beforePath="$PROJECT_DIR$/src/main/java/alsclinic/testing/ServerTestClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alsclinic/testing/ServerTestClient.java" afterDir="false" />
-    </list>
+    <list default="true" id="1c73b3e7-ab27-4234-a56e-6739ef7cf2b1" name="Changes" comment="Javadocs revisados" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
