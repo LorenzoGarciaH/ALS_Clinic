@@ -1,0 +1,5 @@
+{"type":"START_SESSION","patientId":"P012","sessionId":"6184e181-e528-4999-a424-016d7a92ad4d","startedAt":"2026-11-28T12:50:30.975088300Z"}
+{"type":"PATIENT_REPORT","patientId":"P012","sessionId":"6184e181-e528-4999-a424-016d7a92ad4d","symptoms":"Progressive muscle weakness","submittedAt":"2026-11-28T12:50:31.012091500Z"}
+{"type":"MEASUREMENT","patientId":"P012","sessionId":"6184e181-e528-4999-a424-016d7a92ad4d","signalType":"ECG","channel":"A2","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-11-28T12:50:31.013087400Z","simulated":true,"samples":[512,514,511]}
+{"type":"MEASUREMENT","patientId":"P012","sessionId":"6184e181-e528-4999-a424-016d7a92ad4d","signalType":"EMG","channel":"A1","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-11-28T12:50:31.013087400Z","simulated":true,"samples":[500,530,502]}
+{"type":"END_SESSION","patientId":"P012","sessionId":"6184e181-e528-4999-a424-016d7a92ad4d","endedAt":"2026-11-28T12:50:31.030089300Z"}

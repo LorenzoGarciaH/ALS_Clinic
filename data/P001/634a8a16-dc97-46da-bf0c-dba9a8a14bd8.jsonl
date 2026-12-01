@@ -1,0 +1,6 @@
+
+{"type":"START_SESSION","patientId":"P001","sessionId":"634a8a16-dc97-46da-bf0c-dba9a8a14bd8","startedAt":"2026-11-29T10:40:26.170734800Z"}
+{"type":"PATIENT_REPORT","patientId":"P001","sessionId":"634a8a16-dc97-46da-bf0c-dba9a8a14bd8","symptoms":"FATIGE","submittedAt":"2026-11-29T10:40:26.271098700Z"}
+{"type":"MEASUREMENT","patientId":"P001","sessionId":"634a8a16-dc97-46da-bf0c-dba9a8a14bd8","signalType":"ECG","channel":"A2","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-11-29T10:40:26.273422100Z","simulated":true,"samples":[512,514,511]}
+{"type":"MEASUREMENT","patientId":"P001","sessionId":"634a8a16-dc97-46da-bf0c-dba9a8a14bd8","signalType":"EMG","channel":"A1","samplingRateHz":1000,"unit":"ADC_COUNTS","firstSampleAt":"2026-11-29T10:40:26.273422100Z","simulated":true,"samples":[500,530,502]}
+{"type":"END_SESSION","patientId":"P001","sessionId":"634a8a16-dc97-46da-bf0c-dba9a8a14bd8","endedAt":"2026-11-29T10:40:26.297822700Z"}
