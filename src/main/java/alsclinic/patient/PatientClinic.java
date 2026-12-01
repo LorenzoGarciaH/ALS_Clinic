@@ -19,7 +19,7 @@ import java.util.List;
 public class PatientClinic {
     private static final int REPLY_TIMEOUT_MS = 5000;
     private static final int SAMPLING_RATE_HZ = 1000;
-    private static final Duration RECORDING_DURATION = Duration.ofSeconds(5);
+    private static final Duration RECORDING_DURATION = Duration.ofSeconds(15);
     private static final Gson GSON = new Gson();
 
     /**
