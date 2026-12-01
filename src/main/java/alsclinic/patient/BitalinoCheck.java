@@ -10,7 +10,7 @@ import java.util.Scanner;
  * Stand-alone test of the Bitalino acquisition (no server needed).
  *
  * Run with the MAC address as program argument:
- *   BitalinoCheck 20:16:02:14:75:76     -> real device, 10 s at 1000 Hz
+ *   BitalinoCheck 0C:43:14:24:78:E8     -> real device, 10 s at 1000 Hz
  *
  * Press Enter at any time to stop early (tests manual stop).
  * Prints one line per second with the mean and range of each signal in physical units.
