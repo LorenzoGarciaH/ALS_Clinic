@@ -1,0 +1,149 @@
+<changelist name="Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]" date="1796146278117" recycled="false" toDelete="true">
+  <option name="PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/shelved.patch" />
+  <option name="DESCRIPTION" value="Uncommitted changes before Update at 12/1/2026 6:31 PM [Changes]" />
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/patient/SymptomReport.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/patient/SymptomReport.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/SymptomReport.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/doctor/DoctorApp.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/doctor/DoctorApp.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/DoctorApp.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/server/DataStorage.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/server/DataStorage.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/DataStorage.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/patient/AcquisitionRecorder.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/patient/AcquisitionRecorder.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/AcquisitionRecorder.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/bitalino/Bitalino.class" />
+    <option name="AFTER_PATH" value="target/classes/bitalino/Bitalino.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/Bitalino.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/patient/AcquisitionRecorder$Result.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/patient/AcquisitionRecorder$Result.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/AcquisitionRecorder$Result.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/bitalino/BITalinoException.class" />
+    <option name="AFTER_PATH" value="target/classes/bitalino/BITalinoException.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/BITalinoException.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/patient/AcquisitionChannel.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/patient/AcquisitionChannel.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/AcquisitionChannel.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/server/AdminPassword.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/server/AdminPassword.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/AdminPassword.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/server/ClientHandler.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/server/ClientHandler.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/ClientHandler.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/testing/ServerTestClient.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/testing/ServerTestClient.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/ServerTestClient.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/bitalino/BITalinoInteface.class" />
+    <option name="AFTER_PATH" value="target/classes/bitalino/BITalinoInteface.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/BITalinoInteface.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/bitalino/Frame.class" />
+    <option name="AFTER_PATH" value="target/classes/bitalino/Frame.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/Frame.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/server/AdminConsole.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/server/AdminConsole.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/AdminConsole.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/patient/PatientApp.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/patient/PatientApp.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/PatientApp.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/bitalino/BitalinoManager.class" />
+    <option name="AFTER_PATH" value="target/classes/bitalino/BitalinoManager.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/BitalinoManager.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/patient/BitalinoManager.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/patient/BitalinoManager.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/BitalinoManager1.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/patient/SignalBlock.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/patient/SignalBlock.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/SignalBlock.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/bitalino/BITalinoErrorTypes.class" />
+    <option name="AFTER_PATH" value="target/classes/bitalino/BITalinoErrorTypes.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/BITalinoErrorTypes.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/common/Patient.class" />
+    <option name="AFTER_PATH" />
+    <option name="SHELVED_PATH" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/common/Message.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/common/Message.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/Message.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/server/HospitalServer.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/server/HospitalServer.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/HospitalServer.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/doctor/DoctorClient.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/doctor/DoctorClient.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/DoctorClient.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/patient/AcquisitionRecorder$EndReason.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/patient/AcquisitionRecorder$EndReason.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/AcquisitionRecorder$EndReason.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/bitalino/DeviceDiscoverer.class" />
+    <option name="AFTER_PATH" value="target/classes/bitalino/DeviceDiscoverer.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/DeviceDiscoverer.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/patient/SensorType.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/patient/SensorType.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/SensorType.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/common/MonitoringSession.class" />
+    <option name="AFTER_PATH" />
+    <option name="SHELVED_PATH" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/common/Measurement.class" />
+    <option name="AFTER_PATH" />
+    <option name="SHELVED_PATH" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/alsclinic/patient/PatientClinic.class" />
+    <option name="AFTER_PATH" value="target/classes/alsclinic/patient/PatientClinic.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_1_2026_6_31_PM_[Changes]/PatientClinic.class" />
+  </binary>
+</changelist>
