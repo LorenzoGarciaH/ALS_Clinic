@@ -2,8 +2,10 @@ alsclinic\server\HospitalServer.class
 bitalino\DeviceDiscoverer.class
 alsclinic\server\AdminConsole.class
 alsclinic\patient\SymptomReport.class
+alsclinic\doctor\SessionWaveforms.class
 alsclinic\server\AdminPassword.class
 alsclinic\doctor\DoctorApp.class
+alsclinic\doctor\SessionWaveforms$Plot.class
 alsclinic\patient\BitalinoManager.class
 alsclinic\patient\SignalBlock.class
 alsclinic\patient\AcquisitionRecorder$Result.class
@@ -19,9 +21,11 @@ alsclinic\patient\SignalSource.class
 bitalino\Frame.class
 alsclinic\common\Message.class
 alsclinic\doctor\DoctorClient.class
+alsclinic\doctor\SessionWaveforms$Block.class
 bitalino\BITalinoErrorTypes.class
 alsclinic\testing\ServerTestClient.class
 alsclinic\patient\SensorType.class
+alsclinic\doctor\SessionWaveforms$Trace.class
 alsclinic\patient\SimulatedSignalSource$1.class
 alsclinic\server\DataStorage.class
 bitalino\BITalinoInterface.class

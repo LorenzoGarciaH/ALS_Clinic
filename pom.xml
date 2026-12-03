@@ -35,5 +35,49 @@
             <version>1.5.5</version>
         </dependency>
     </dependencies>
-
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.7.1</version>
+                <configuration>
+                    <descriptorRefs>
+                        <descriptorRef>jar-with-dependencies</descriptorRef>
+                    </descriptorRefs>
+                    <appendAssemblyId>false</appendAssemblyId>
+                    <attach>false</attach>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>server</id>
+                        <phase>package</phase>
+                        <goals><goal>single</goal></goals>
+                        <configuration>
+                            <finalName>ALS-HospitalServer</finalName>
+                            <archive><manifest><mainClass>alsclinic.server.HospitalServer</mainClass></manifest></archive>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>patient</id>
+                        <phase>package</phase>
+                        <goals><goal>single</goal></goals>
+                        <configuration>
+                            <finalName>ALS-PatientApp</finalName>
+                            <archive><manifest><mainClass>alsclinic.patient.PatientApp</mainClass></manifest></archive>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>doctor</id>
+                        <phase>package</phase>
+                        <goals><goal>single</goal></goals>
+                        <configuration>
+                            <finalName>ALS-DoctorApp</finalName>
+                            <archive><manifest><mainClass>alsclinic.doctor.DoctorApp</mainClass></manifest></archive>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>
